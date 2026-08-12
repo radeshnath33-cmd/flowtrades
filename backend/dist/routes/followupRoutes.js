@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const followupController_1 = require("../controllers/followupController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.use(auth_1.authenticateJwt);
+router.get('/', (0, auth_1.requireRole)(['ADMIN', 'SALES']), followupController_1.getFollowups);
+router.post('/', (0, auth_1.requireRole)(['ADMIN', 'SALES']), followupController_1.createFollowup);
+router.put('/:id/status', (0, auth_1.requireRole)(['ADMIN', 'SALES']), followupController_1.updateFollowupStatus);
+exports.default = router;
